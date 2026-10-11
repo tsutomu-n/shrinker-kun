@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "captured_utc": "2026-10-11T10:22:07.196688+00:00",
-  "basis": "Uncommitted ordinary GUI implementation and final local validation; pre-existing AGENTS.md change preserved.",
-  "base_revision": "efd0863319af840c399dec0fb3d6f337d5e67ebf",
-  "source_links": "Current checkout raw-byte SHA evidence; no commit, push or deployment claimed.",
+  "captured_utc": "2026-10-11T10:25:12.771589+00:00",
+  "basis": "Runtime 2a07770 committed, pushed and running on this Windows PC; final documentation receipt worktree; pre-existing AGENTS.md change preserved.",
+  "base_revision": "2a077702377e5ccc013ad182e756425fe9cbc7d0",
+  "source_links": "Current checkout raw-byte SHA evidence; runtime Git and loopback deployment evidence are recorded separately in deployment.json.",
   "specification_sha256": "da631d065f87f062ec2170e618d01c81196398bacecf23200f426649d951b972",
   "artifact_sha256": "0d34b0c8a5302d18ba6ea56ed64555ffac544ae65504389b80810370a533c7eb",
   "files": [
@@ -17,11 +17,11 @@
     },
     {
       "path": ".agent/execplans/2026-10-10-unified-local-gui.md",
-      "sha256": "65d4f9626736495fb9b736d45590ddfc6777747cf838e5f9851b4205dec591f5"
+      "sha256": "1df3ae09bc25c52198b5226f611d06cde90beb0e20c2e900070e7456a34e8592"
     },
     {
       "path": ".agent/execplans/README.md",
-      "sha256": "fde5c54cee91c881540b5d49e5cf8b7e9e772efecba1066d5a7fffeb49b31e80"
+      "sha256": "71942a99634f0a6039486479d9763e6c272bf9015595b03ca227e4f18a6ccf6c"
     },
     {
       "path": ".gitattributes",
@@ -117,11 +117,15 @@
     },
     {
       "path": "docs/validation/2026-10-11-local-gui/README.md",
-      "sha256": "db15943d804127bff83c926ab182d5379256e82f1e94e6200f6a50b05b7fb43e"
+      "sha256": "1f050f5c5b874a0c436ff96f7f08d05e6691bcb524d4988b7de4544342624b92"
     },
     {
       "path": "docs/validation/2026-10-11-local-gui/browser-check.json",
       "sha256": "2ceba9ca915f02d24c8179693b5130c7f81e5577fab42700a633926b8c784d20"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/deployment.json",
+      "sha256": "0343b2e3495bfb54e8cdd2168b4246851b8282e63b2313d2119f5868d693e1bc"
     },
     {
       "path": "docs/validation/2026-10-11-local-gui/gui-desktop.png",

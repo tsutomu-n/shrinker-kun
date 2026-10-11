@@ -105,3 +105,13 @@ GUI suiteは28 passed。7件の追加ケースで実socket競合、誤ったエ�
 動画113 passed、orchestrator 475 passed、通常GUI 28 passed。合計 **1489 passed/4 skipped**。
 各processor・root/orchestrator・GUIのcompileall、root CLI help、GUI lock確認、diff確認も成功。
 Git/稼働確認は反映後の記録を参照。
+
+2026-10-11 19:23（東京）、runtimeを`2a07770`としてmainへ直接commitし、origin/mainへpushした。
+merge commitではない。AGENTS.mdの既存変更は収録せず保持した。
+`run-karufile.cmd`をこのPCで背景起動し、127.0.0.1:8090のlistenerと日本語GUIを確認。
+正当HostはHTTP 200、不正Host/外部Originは403、実Socket.IOはlocal成功/外部403。
+さらに実ランチャーの二重起動が日本語案内・exit1となり、稼働中の元serverがHTTP 200のまま残ることを確認した。
+稼働ファイルは収録済みruntimeとGitの正規化比較で一致し、記録時のremote mainとも一致した。
+PID・時刻・runtime revision・raw SHAは[deployment.json](deployment.json)に記録している。
+この文書・索引・source snapshotの後続commitは運用証拠の追加だけで、runtimeコードを変えない。
+この反映はこのWindows PCの通常GUIを対象とし、外部の公開サイトへのdeployや実資料の品質受入を示さない。

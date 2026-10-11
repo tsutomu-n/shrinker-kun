@@ -38,7 +38,7 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 ## Current State / Facts
 
-2026-10-11: HEAD `efd0863319af840c399dec0fb3d6f337d5e67ebf`、mainの未コミット実装。
+2026-10-11実装開始時: HEAD `efd0863319af840c399dec0fb3d6f337d5e67ebf`、mainの未コミット実装。
 開始時の既存差分はAGENTS.mdのみ。これを編集せず保持した。
 通常GUI・検証済みresult/event境界は実装済み。現在の検証は下記2026-10-11の記録を参照。
 次の箇条書きは2026-10-10調査開始時点の履歴。
@@ -172,6 +172,12 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 使用中とアクセス制限の識別、bind競合のrace、起動失敗時のcontroller解放を追加検証する。
 反映はprepared launcherから127.0.0.1:8090へ起動し、HTTP/Socket Originと現在コードを確認する。
 Git統合・再起動の実績は同日の検証記録へ追記する。
+
+追加工程完了: runtimeを`2a07770`としてmainへ直接commit/push。このPCのprepared launcherから背景起動。
+1489 passed/4 skipped、compile/help/lock成功。HTTP 200、Host/Origin拒否、Socket local成功/外部403、
+既存listenerを保持する二重起動拒否を確認。運用証拠は[deployment.json](../../docs/validation/2026-10-11-local-gui/deployment.json)。
+開始時の8090にはlistenerがなく、別processを停止する必要はなかった。AGENTS.mdの既存差分は収録せず保持。
+実写真/NAS/実資料品質受入は依然未実施。外部hostingのdeployではなくこのPCの通常GUIへの反映である。
 
 2026-10-11の実装と検証は[通常GUI検証記録](../../docs/validation/2026-10-11-local-gui/README.md)を正とする。
 

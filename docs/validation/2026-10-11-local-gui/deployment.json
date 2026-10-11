@@ -1,0 +1,71 @@
+{
+  "captured_utc": "2026-10-11T10:24:06.021932+00:00",
+  "scope": "This Windows PC prepared ordinary GUI; loopback only; not external hosting or real-data acceptance",
+  "runtime_revision": "2a077702377e5ccc013ad182e756425fe9cbc7d0",
+  "remote_main_at_runtime_publication": "2a077702377e5ccc013ad182e756425fe9cbc7d0",
+  "old_listener_before_start": false,
+  "launcher": "run-karufile.cmd",
+  "launch_mode": "background",
+  "listener_pid": 29280,
+  "http_socket_checks": {
+    "http_valid_host": 200,
+    "page_title_present": true,
+    "http_invalid_host": 403,
+    "http_invalid_origin": 403,
+    "socket_local_origin": "accepted",
+    "socket_external_origin": 403
+  },
+  "second_launch": {
+    "exit_code": 1,
+    "japanese_port_conflict_hint": true,
+    "existing_server_still_200": true
+  },
+  "tests": {
+    "pdf_passed": 471,
+    "pdf_skipped": 4,
+    "pdf_existing_warnings": 1,
+    "image_with_gui_passed": 215,
+    "excel_passed": 187,
+    "video_passed": 113,
+    "orchestrator_passed": 475,
+    "ordinary_gui_passed": 28,
+    "total_passed": 1489
+  },
+  "runtime_files": [
+    {
+      "path": "run-karufile.cmd",
+      "sha256": "58f3c80bd8e2faf53db9e9ae3616d33eb592368c60dfba86959fb0556a2d79e8"
+    },
+    {
+      "path": "local-gui/pyproject.toml",
+      "sha256": "c995c48a2e7e48cd56081059b03d42f6c7364fc41920728e1b831c383bb2be2e"
+    },
+    {
+      "path": "local-gui/uv.lock",
+      "sha256": "19eec985b207492d14bef3c1acd84ea5fa54ff9748d5266d6c571c5927a0645c"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/__main__.py",
+      "sha256": "42f13e06186e43be399223441189e3b8632917f90b4071266c14f154af239850"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/controller.py",
+      "sha256": "4e624ce98ee755f2df5abfa5b9bba375008067233b782299514fe249296522c0"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/page.py",
+      "sha256": "d0687007704c7828d3f9743a5ef2d5acec83f3f1847be7907cb8f5a94fa208f3"
+    },
+    {
+      "path": "orchestrator/shrink_all.py",
+      "sha256": "50b1981759d60d704ef7c2cd694985f0cde2d5c9be14e587c50b5e7b426ff468"
+    }
+  ],
+  "preserved_unrelated_change": "AGENTS.md left outside GUI commits",
+  "not_verified": [
+    "real photos",
+    "NAS",
+    "real PDF/Excel viewing/printing",
+    "real video/audio acceptance"
+  ]
+}

@@ -6,7 +6,7 @@
 
 | 計画 | 状態 | 内容 |
 |---|---|---|
-| [2026-10-10-unified-local-gui.md](2026-10-10-unified-local-gui.md) | 通常GUI・ポート強化の検証完了、実データ受入未実施 | NiceGUIの日本語操作、prepared起動、検証済み結果通知。再検証1489 passed/4 skipped。Web掲載用は別入口、実写真/NAS/実資料は未提供 |
+| [2026-10-10-unified-local-gui.md](2026-10-10-unified-local-gui.md) | main収録・push、このPCの通常GUIへ運用反映完了 | runtime 2a07770、再検証1489 passed/4 skipped、実listener/Origin/二重起動拒否確認。実写真/NAS/実資料受入は未実施 |
 | [2026-10-08-web-public-integration.md](2026-10-08-web-public-integration.md) | Git統合・現在のWindows PCへの運用反映完了 | 67c6b29をpushし、cde62c9で実merge・main push。117 source照合・prepared環境確認。実写真/NAS/下流サイトは未実施 |
 | [2026-10-08-web-public-pilot.md](2026-10-08-web-public-pilot.md) | 実行可能なローカル作業完了・実環境未提供 | atime再利用の局所修正、source identity共通化、1454 passed/4 skipped、合成比較一致。実写真/NASはBLOCKED、下流はPENDING |
 | [2026-10-07-web-public.md](2026-10-07-web-public.md) | 再レビュー修正・検証完了 | 画像専用CLI/GUI、BMP・Exif色検査、プレビュー排他、recipe v2。1435 passed/4 skipped。実写真・NAS・後段サイトは未検証 |
