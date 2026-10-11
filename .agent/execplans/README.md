@@ -6,6 +6,7 @@
 
 | 計画 | 状態 | 内容 |
 |---|---|---|
+| [2026-10-10-unified-local-gui.md](2026-10-10-unified-local-gui.md) | CP-001調査完了、本体未実装 | Stirling PDF/HandBrake/ConvertXの操作を参考に、既存NiceGUIと検証済み結果の連携を検討 |
 | [2026-10-08-web-public-integration.md](2026-10-08-web-public-integration.md) | Git統合・現在のWindows PCへの運用反映完了 | 67c6b29をpushし、cde62c9で実merge・main push。117 source照合・prepared環境確認。実写真/NAS/下流サイトは未実施 |
 | [2026-10-08-web-public-pilot.md](2026-10-08-web-public-pilot.md) | 実行可能なローカル作業完了・実環境未提供 | atime再利用の局所修正、source identity共通化、1454 passed/4 skipped、合成比較一致。実写真/NASはBLOCKED、下流はPENDING |
 | [2026-10-07-web-public.md](2026-10-07-web-public.md) | 再レビュー修正・検証完了 | 画像専用CLI/GUI、BMP・Exif色検査、プレビュー排他、recipe v2。1435 passed/4 skipped。実写真・NAS・後段サイトは未検証 |

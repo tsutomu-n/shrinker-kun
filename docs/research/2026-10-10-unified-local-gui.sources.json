@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-10T13:42:51.345467+00:00",
+  "scope": "research_only",
+  "local_repository": {
+    "head": "15fa6597eb63c1e41dfd285abc126bdc682e596a",
+    "branch": "main",
+    "baseline_changes": [
+      "M .gitignore",
+      "D KaruFile_Codex_Pilot_20261008.zip"
+    ]
+  },
+  "catalog": {
+    "repositories": 4096,
+    "snapshot_utc": "2026-09-13T03:44:06.749393Z",
+    "doctor_smoke": "PASS",
+    "queries": [
+      "PDF web app self hosted",
+      "video converter GUI queue",
+      "image compression browser local",
+      "Python web UI NiceGUI",
+      "Squoosh image compression",
+      "HandBrake video transcode queue"
+    ],
+    "purpose": "candidate_discovery"
+  },
+  "recommended_usage": "reference_only",
+  "upstream": [
+    {
+      "name": "Stirling-Tools/Stirling-PDF",
+      "catalog_match": true,
+      "catalog_snapshot": "2026-09-13T03:44:06.749393Z",
+      "repo_id_verified": true,
+      "status": "FETCHED",
+      "manifest_status": "FETCHED",
+      "missing": [],
+      "issues": [],
+      "repository": {
+        "fetched_at_utc": "2026-10-10T13:27:07.083627Z",
+        "repo_id": 594155488,
+        "full_name": "Stirling-Tools/Stirling-PDF",
+        "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+        "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
+        "homepage": "https://stirling.com",
+        "primary_language": "TypeScript",
+        "topics": [
+          "docker",
+          "hacktoberfest",
+          "java",
+          "pdf",
+          "pdf-converter",
+          "pdf-editor",
+          "pdf-manipulation",
+          "pdf-merger",
+          "pdf-ocr",
+          "pdf-tools",
+          "pdf-web-apps",
+          "pdfmerger",
+          "self-hosted"
+        ],
+        "license_detected": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        },
+        "state": {
+          "archived": false,
+          "disabled": false,
+          "fork": false,
+          "visibility": "public"
+        },
+        "activity": {
+          "created_at": "2023-01-27T18:22:42Z",
+          "updated_at": "2026-10-10T13:20:31Z",
+          "pushed_at": "2026-10-10T13:23:50Z"
+        },
+        "signals": {
+          "stargazers_count": 93925,
+          "forks_count": 10905,
+          "open_issues_count": 537
+        },
+        "default_branch": "main"
+      },
+      "evidence": {
+        "repository-current.json": {
+          "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF",
+          "fetched_at_utc": "2026-10-10T13:27:07.084039Z",
+          "sha256": "c3fddb2e436ec528822957849806279d7c58f9e2435dbcc0d5b58f7309bf2f10"
+        },
+        "README": {
+          "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF/readme?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:07.482130Z",
+          "sha256": "0539da44759af7d1c3da8d76b00b892d9ebda4c82f9e161f01658f188a66ed86"
+        },
+        "LICENSE": {
+          "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF/license?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:08.091456Z",
+          "sha256": "c73ed11d680e12fa8e76d28f498c19d77c8b3980d35450125c6fb7416b6cd412"
+        },
+        "ROOT_FILES.json": {
+          "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF/contents?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:08.393697Z",
+          "sha256": "1abe3798012c7c9539ecb650f29fdd9c9ab939d155e7b213134a31239908af88"
+        },
+        "build.gradle": {
+          "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF/contents/build.gradle?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:08.994587Z",
+          "sha256": "badf665da88cc20c926334911dce93bd608e3af5609caf635807926371ac4e0c"
+        }
+      },
+      "saved_sha_check": "PASS"
+    },
+    {
+      "name": "C4illin/ConvertX",
+      "catalog_match": true,
+      "catalog_snapshot": "2026-09-13T03:44:06.749393Z",
+      "repo_id_verified": true,
+      "status": "FETCHED",
+      "manifest_status": "FETCHED",
+      "missing": [],
+      "issues": [],
+      "repository": {
+        "fetched_at_utc": "2026-10-10T13:27:09.418043Z",
+        "repo_id": 783343310,
+        "full_name": "C4illin/ConvertX",
+        "url": "https://github.com/C4illin/ConvertX",
+        "description": "💾 Self-hosted online file converter. Supports 1000+ formats ⚙️",
+        "homepage": "",
+        "primary_language": "TypeScript",
+        "topics": [
+          "bun",
+          "conversion",
+          "convert",
+          "converter",
+          "document-conversion",
+          "elysia",
+          "file-conversion",
+          "file-converter",
+          "hacktoberfest",
+          "pdf-converter",
+          "self-hosted",
+          "tailwindcss",
+          "typescript"
+        ],
+        "license_detected": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        },
+        "state": {
+          "archived": false,
+          "disabled": false,
+          "fork": false,
+          "visibility": "public"
+        },
+        "activity": {
+          "created_at": "2024-04-07T16:21:39Z",
+          "updated_at": "2026-10-10T10:15:44Z",
+          "pushed_at": "2026-10-10T06:27:54Z"
+        },
+        "signals": {
+          "stargazers_count": 19123,
+          "forks_count": 1089,
+          "open_issues_count": 117
+        },
+        "default_branch": "main"
+      },
+      "evidence": {
+        "repository-current.json": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX",
+          "fetched_at_utc": "2026-10-10T13:27:09.418448Z",
+          "sha256": "65cf49c5b74e7383f5746bd5f29c097d8e3605acdea2bbc52003ffb17ae85f62"
+        },
+        "README": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX/readme?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:09.810470Z",
+          "sha256": "9df441a395351c31f3cc253058d901d253c45a878dc0722a452a8e016efce3e2"
+        },
+        "LICENSE": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX/license?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:10.395018Z",
+          "sha256": "6f1e622c82a380075843bb084a7ec3b1f1d12a4a02526d75e78b0924a860aa75"
+        },
+        "ROOT_FILES.json": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX/contents?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:10.729064Z",
+          "sha256": "27ddef3db0c54a801ec4cf1ecb39144e096809f22089840bf3e206166782dc49"
+        },
+        "bun.lock": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX/contents/bun.lock?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:11.181343Z",
+          "sha256": "d3d509c5ce6122bd5fb62fdb68a57ae1dd9604a57148befa5b4152f1c4bb1d1e"
+        },
+        "package.json": {
+          "url": "https://api.github.com/repos/C4illin/ConvertX/contents/package.json?ref=main",
+          "fetched_at_utc": "2026-10-10T13:27:11.477972Z",
+          "sha256": "98dd262fbed5736019619baaf6cbb063d2ea4877ef47ca48679a16562cf537a0"
+        }
+      },
+      "saved_sha_check": "PASS"
+    },
+    {
+      "name": "HandBrake/HandBrake",
+      "catalog_match": false,
+      "catalog_status": "CATALOG_MISS",
+      "status": "FETCHED_OFFICIAL_SOURCES",
+      "repo_id": 41215835,
+      "archived": false,
+      "pushed_at": "2026-10-10T07:05:38Z",
+      "default_branch": "master",
+      "readme": "https://github.com/HandBrake/HandBrake/blob/master/README.markdown",
+      "license": "https://github.com/HandBrake/HandBrake/blob/master/LICENSE",
+      "manifest": "https://github.com/HandBrake/HandBrake/blob/master/win/CS/HandBrakeWPF/HandBrakeWPF.csproj",
+      "manifest_status": "FETCHED",
+      "saved_sha_check": "PASS"
+    }
+  ],
+  "latest_non_prerelease_releases": [
+    {
+      "html_url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.1.0",
+      "tag_name": "v3.1.0",
+      "published_at": "2026-10-05T22:30:24Z",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "html_url": "https://github.com/C4illin/ConvertX/releases/tag/v0.19.0",
+      "tag_name": "v0.19.0",
+      "published_at": "2026-09-26T00:45:24Z",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "html_url": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+      "tag_name": "1.11.2",
+      "published_at": "2026-06-07T19:08:25Z",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "official_source_records": [
+    {
+      "label": "handbrake-repository.json",
+      "url": "https://api.github.com/repos/HandBrake/HandBrake",
+      "fetched_at_utc": "2026-10-10T13:31:11.785934+00:00",
+      "sha256": "56e9b2978c1fc5dfcb79fdacdac523321317f3907e27c63b0e83f34098b7303b",
+      "bytes": 6317
+    },
+    {
+      "label": "handbrake-README.markdown",
+      "url": "https://raw.githubusercontent.com/HandBrake/HandBrake/master/README.markdown",
+      "fetched_at_utc": "2026-10-10T13:31:12.103047+00:00",
+      "sha256": "741c06120ef25c8a8e27b54c8683d15e24846643bc80fe60c31012801a920cda",
+      "bytes": 2716
+    },
+    {
+      "label": "handbrake-LICENSE",
+      "url": "https://raw.githubusercontent.com/HandBrake/HandBrake/master/LICENSE",
+      "fetched_at_utc": "2026-10-10T13:31:12.347554+00:00",
+      "sha256": "08f0eef24050a8bc4cee32314a290e1c39d4c4699ded56f1e8dec6215c0712b8",
+      "bytes": 1222
+    },
+    {
+      "label": "handbrake-win-root.json",
+      "url": "https://api.github.com/repos/HandBrake/HandBrake/contents/win/CS?ref=master",
+      "fetched_at_utc": "2026-10-10T13:31:12.854666+00:00",
+      "sha256": "09027b64bb7944172882c67b24fdb9a80a21762102e19cc184978f159787859d",
+      "bytes": 10222
+    },
+    {
+      "label": "handbrake-wpf-root.json",
+      "url": "https://api.github.com/repos/HandBrake/HandBrake/contents/win/CS/HandBrakeWPF?ref=master",
+      "fetched_at_utc": "2026-10-10T13:31:13.150226+00:00",
+      "sha256": "a1b5ff6c774a6f377e6cbbb6d942dc039ce7620a9d74b276ae8b6437c1ef295f",
+      "bytes": 22500
+    },
+    {
+      "label": "handbrake-build.csproj",
+      "url": "https://raw.githubusercontent.com/HandBrake/HandBrake/master/win/CS/HandBrakeWPF/HandBrakeWPF.csproj",
+      "fetched_at_utc": "2026-10-10T13:31:13.406120+00:00",
+      "sha256": "e83d2c71fbad7f2b14d9df0a087f0ee90e4318235e7224750e0b532e356e415b",
+      "bytes": 8703
+    },
+    {
+      "label": "Stirling-PDF-latest-release.json",
+      "url": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF/releases/latest",
+      "fetched_at_utc": "2026-10-10T13:31:13.743984+00:00",
+      "sha256": "800eda46591196c6be129de34a010f76900df73db247853f4614db6c2f758c8d",
+      "bytes": 28937
+    },
+    {
+      "label": "ConvertX-latest-release.json",
+      "url": "https://api.github.com/repos/C4illin/ConvertX/releases/latest",
+      "fetched_at_utc": "2026-10-10T13:31:14.291584+00:00",
+      "sha256": "fd4bba48bccd08415f1c9089d1a3c2cf80c061b8ccbea64d736fceac5bf9d758",
+      "bytes": 6189
+    },
+    {
+      "label": "HandBrake-latest-release.json",
+      "url": "https://api.github.com/repos/HandBrake/HandBrake/releases/latest",
+      "fetched_at_utc": "2026-10-10T13:31:14.685486+00:00",
+      "sha256": "a8bfed8a174e2649090f5ec3f0cc54e6c76e575ac94a553805075fedf5d20402",
+      "bytes": 41676
+    },
+    {
+      "label": "stirling-home-light.png",
+      "url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/images/home-light.png",
+      "fetched_at_utc": "2026-10-10T13:31:14.945604+00:00",
+      "sha256": "4098e6d253812d141664daf3a18280121184c85cae8e3c200ec196f0994ce0e3",
+      "bytes": 228627
+    },
+    {
+      "label": "convertx-preview.png",
+      "url": "https://raw.githubusercontent.com/C4illin/ConvertX/main/images/preview.png",
+      "fetched_at_utc": "2026-10-10T13:31:47.370758+00:00",
+      "sha256": "490d275b9c38f7cc6ddff645778208989e7063d3d838c46efe2642e5273281aa",
+      "bytes": 53883
+    },
+    {
+      "label": "handbrake-queue.html",
+      "url": "https://handbrake.fr/docs/en/latest/advanced/queue.html",
+      "fetched_at_utc": "2026-10-10T13:31:48.907227+00:00",
+      "sha256": "a6646c5836b04472205e1e77958dbe18f4145b08700d16ba5a28fe2b7d3c8657",
+      "bytes": 24783
+    },
+    {
+      "label": "handbrake-queue-window.png",
+      "url": "https://handbrake.fr/docs/en/images/windows/queue-1.8.0.png",
+      "fetched_at_utc": "2026-10-10T13:34:01.938692+00:00",
+      "sha256": "83c7b37a38e7399a6f1fcbbc44a751179d0a848250585f9379a8b541b3fe5779",
+      "bytes": 34016
+    },
+    {
+      "label": "convertx-tree.json",
+      "url": "https://api.github.com/repos/C4illin/ConvertX/git/trees/main?recursive=1",
+      "fetched_at_utc": "2026-10-10T13:34:37.926244+00:00",
+      "sha256": "2acfe359b7b45c2846f8baa013c4e19e5538c73d4addfbd4a9ae62ed18da304f",
+      "bytes": 35330,
+      "tree_sha": "70675b9910d6827bbdb7f27e7bd96f23237e3a4f"
+    },
+    {
+      "label": "convertx-results.tsx",
+      "url": "https://api.github.com/repos/C4illin/ConvertX/git/blobs/c30dbdd84b1086a9f067b23d5931b7a3c74ee94b",
+      "display_url": "https://github.com/C4illin/ConvertX/blob/main/src/pages/results.tsx",
+      "fetched_at_utc": "2026-10-10T13:35:15.141118+00:00",
+      "sha256": "d2241de1287a5da489ac0c4fd8ca54de47c26029008f7df76d7e7086843e88d5",
+      "bytes": 6946,
+      "git_blob_sha": "c30dbdd84b1086a9f067b23d5931b7a3c74ee94b"
+    },
+    {
+      "label": "convertx-convert.tsx",
+      "url": "https://api.github.com/repos/C4illin/ConvertX/git/blobs/ed367b23f2132930933079192b65dd43678810dc",
+      "display_url": "https://github.com/C4illin/ConvertX/blob/main/src/pages/convert.tsx",
+      "fetched_at_utc": "2026-10-10T13:35:15.710867+00:00",
+      "sha256": "b9f858006bd20f6ea26061cbd77c1d2aedd8316cdc67c8cd0eca5507f131e7e3",
+      "bytes": 2980,
+      "git_blob_sha": "ed367b23f2132930933079192b65dd43678810dc"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "28dc58708db575b30163a53dd16ed4d00d5d77324cd4464f927568cd8ef6cdc6"
+    },
+    {
+      "path": "MANUAL.md",
+      "sha256": "9031df0a9e78fe2117a1b7f83349c39dbcc959778d3583677c6fe6f5c9d208af"
+    },
+    {
+      "path": "karufile.py",
+      "sha256": "d494858a343d88e4715b68eab4e789debff8890bf42a3f22b9796b61a50eac14"
+    },
+    {
+      "path": "orchestrator/shrink_all.py",
+      "sha256": "77c29beb7a6de7ac2a17e672a723f59254be99dc0a236429677a5b8b704b5bf8"
+    },
+    {
+      "path": "media-shrink-tool/pyproject.toml",
+      "sha256": "80b225f914d462390c91def0d48eedecc8dfcaf79491cdb9d3e174739d6e945a"
+    },
+    {
+      "path": "media-shrink-tool/run-web-public.cmd",
+      "sha256": "3a2c9bdb63d41a3c7737121277bd3c6d60e788e8d69282c970b801edf22c32e0"
+    },
+    {
+      "path": "media-shrink-tool/src/media_shrink/gui.py",
+      "sha256": "501bd9f513706b38763260231c2ebf86397f330b181e8277e30dc040a581c995"
+    },
+    {
+      "path": "docs/validation/2026-10-07-web-public/web-public-running.png",
+      "sha256": "994e219f9b6753bf0c6c87d6d8fb887e692e6c298992de3f37106f3fef91b8d3"
+    }
+  ],
+  "prepared_environment": {
+    "python": "3.13.5",
+    "nicegui": "3.17.1"
+  },
+  "supplementary_sources": [
+    "https://docs.stirlingpdf.com/functionality/",
+    "https://docs.stirlingpdf.com/Functionality/Compress/",
+    "https://handbrake.fr/docs/en/latest/advanced/queue.html",
+    "https://handbrake.fr/docs/en/latest/technical/process-isolation.html",
+    "https://nicegui.io/documentation/section_action_events",
+    "https://nicegui.io/documentation/run",
+    "https://squoosh.app/"
+  ],
+  "verification": {
+    "saved_source_sha256": "PASS",
+    "root_cli_help": "PASS",
+    "browser_connection": "UNAVAILABLE",
+    "live_upstream_ui_test": "NOT_PERFORMED",
+    "product_code_changes": "NONE",
+    "runtime_tests": "NOT_RUN_DOCUMENTATION_ONLY",
+    "document_validation": "PASS",
+    "markdown_files_checked": 4,
+    "local_links_checked": 71,
+    "local_source_sha256_checks": 8,
+    "diff_check": "PASS",
+    "change_scope_check": "PASS"
+  },
+  "remaining": [
+    "written_design",
+    "structured_result_event_boundary",
+    "gui_implementation",
+    "browser_interaction_tests",
+    "user_acceptance",
+    "real_photo_NAS_and_document_acceptance"
+  ]
+}

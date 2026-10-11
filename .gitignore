@@ -50,6 +50,9 @@ pdf-preview.dry-run.json
 manifest.web-public.json
 .manifest.web-public.json.*.tmp
 
+# Local NiceGUI persistence in root or component launch directories
+.nicegui/
+
 # Standalone video state and reports, including dry-run reports
 *.video-state/
 *.video-report.csv
@@ -71,6 +74,9 @@ manifest.web-public.json
 # Keep uv.lock, .python-version, ExecPlans, and architecture/visual-check artifacts.
 # Do not ignore media extensions: source fixtures may be versioned.
 # Do not add blanket *.json, *.csv, *.html, *.tmp, or docs/ exclusions.
+
+# Local Pilot distribution archives; extracted instructions/templates stay versioned.
+/KaruFile_Codex_Pilot_*.zip
 
 # Windows Explorer-generated files
 Thumbs.db
