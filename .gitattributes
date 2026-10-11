@@ -1,3 +1,4 @@
 media-shrink-tool/run-web-public.cmd text eol=crlf
+run-karufile.cmd text eol=crlf
 docs/architecture/karufile-runtime.architecture.json text eol=lf
 docs/architecture/karufile-runtime.compact.html -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "captured_utc": "2026-10-08T06:35:44.234731+00:00",
-  "basis": "Final documentation receipt worktree after the verified two-parent merge; runtime sources unchanged from 61871c6.",
-  "base_revision": "cde62c9e2d38bf9a067515260ddd0e0ad9163c66",
-  "source_links": "Committed runtime revision and post-merge local documentation SHA evidence; hashes are raw bytes at capture time.",
-  "specification_sha256": "248c91e653d17945bd48b0ab4dacc2c0efd3cd48474cfd0fd442389a11409a74",
-  "artifact_sha256": "7df545de324a9dbd86a151e6aebf2506329424b1c758899c1c30ea1f322bf3ac",
+  "captured_utc": "2026-10-11T10:22:07.196688+00:00",
+  "basis": "Uncommitted ordinary GUI implementation and final local validation; pre-existing AGENTS.md change preserved.",
+  "base_revision": "efd0863319af840c399dec0fb3d6f337d5e67ebf",
+  "source_links": "Current checkout raw-byte SHA evidence; no commit, push or deployment claimed.",
+  "specification_sha256": "da631d065f87f062ec2170e618d01c81196398bacecf23200f426649d951b972",
+  "artifact_sha256": "0d34b0c8a5302d18ba6ea56ed64555ffac544ae65504389b80810370a533c7eb",
   "files": [
     {
       "path": ".agent/execplans/2026-10-08-web-public-integration.md",
@@ -16,16 +16,20 @@
       "sha256": "c47edbb1e0daf41b9bd48108024facfe4806650d0a9927f1b439b9277113eafc"
     },
     {
+      "path": ".agent/execplans/2026-10-10-unified-local-gui.md",
+      "sha256": "65d4f9626736495fb9b736d45590ddfc6777747cf838e5f9851b4205dec591f5"
+    },
+    {
       "path": ".agent/execplans/README.md",
-      "sha256": "2c5bb371e40863020af9ee6ea13d07480eaf757f7a00b69b53021e949ccb51a9"
+      "sha256": "fde5c54cee91c881540b5d49e5cf8b7e9e772efecba1066d5a7fffeb49b31e80"
     },
     {
       "path": ".gitattributes",
-      "sha256": "5e83df01fe6d01a2ef1bce8666d8d596f17e155d48f8d2e92ac2cae535851a70"
+      "sha256": "c5b58f68264d1b4f20c342e92ec0de6ac570042f1c5ac59fd9a5de299a7f948d"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "28dc58708db575b30163a53dd16ed4d00d5d77324cd4464f927568cd8ef6cdc6"
+      "sha256": "5ff6a2a482b84193ef61fadbed7b8ecd5047d6a21af14aeccb22a191731d20fd"
     },
     {
       "path": "KARUFILE_WEB_PUBLIC_CODEX.md",
@@ -33,19 +37,31 @@
     },
     {
       "path": "MANUAL.md",
-      "sha256": "9031df0a9e78fe2117a1b7f83349c39dbcc959778d3583677c6fe6f5c9d208af"
+      "sha256": "d07547feca5c330ca7dd5863d89e829d6b3611b9dae3db2979bee5b0c7af26d0"
     },
     {
       "path": "docs/README.md",
-      "sha256": "39ec57eed7dac6c287cfc36f78252d06c2d144e3268f4a330efaed09e83930a7"
+      "sha256": "03eca7b24ebcc3f8481896a9781bf3e2ea77bf47c0d3a994e04cb1a3fdf325c2"
     },
     {
       "path": "docs/REFERENCE.md",
-      "sha256": "a21d1045a57bc604abb7d96f90bedc09d9a137567c9eb32acfd1c2cfd71754fe"
+      "sha256": "27a89a95a11c6a8a268c29a796967e24adef2a5c0bce53ce424a097a612163ab"
     },
     {
       "path": "docs/WEB_PUBLIC.md",
       "sha256": "945bb17d3d203b9fd1d61333495f9e4f5c9ab9ac330e44f0a02f3e2d8a6c27eb"
+    },
+    {
+      "path": "docs/guide/README.md",
+      "sha256": "36d04747c47fd6cb72e027514664bdb53a7ee2b8e6af3a9733a8cd30968a1f95"
+    },
+    {
+      "path": "docs/guide/REVIEW.md",
+      "sha256": "2b490b3df4f93a91c4d7465b366608242900415d5f17c78d3c564aeca112f065"
+    },
+    {
+      "path": "docs/guide/guide.template.html",
+      "sha256": "cb12ce0e1ac87e922a1e867b8bab3f2294fb8c8d9fd1bbcd45ab7f5a9938e0b2"
     },
     {
       "path": "docs/validation/2026-10-08-web-public-integration/FINAL_REPORT.md",
@@ -98,6 +114,22 @@
     {
       "path": "docs/validation/2026-10-08-web-public-pilot/verify_final.py",
       "sha256": "536da1a398fb845b064feb0c50e18ca272a94ea0b1b8690eb295e36ca95eaf0d"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/README.md",
+      "sha256": "db15943d804127bff83c926ab182d5379256e82f1e94e6200f6a50b05b7fb43e"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/browser-check.json",
+      "sha256": "2ceba9ca915f02d24c8179693b5130c7f81e5577fab42700a633926b8c784d20"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/gui-desktop.png",
+      "sha256": "da12c1fefc13f67a6ef287673a27f6aa491067ac359538755c2909795cfc9fc2"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/gui-mobile.png",
+      "sha256": "1a4833c1edbb9f235d351afcbb624dcd02fd807583edda44d28d4a22e154e28a"
     },
     {
       "path": "excel-shrink/.python-version",
@@ -180,6 +212,50 @@
       "sha256": "d494858a343d88e4715b68eab4e789debff8890bf42a3f22b9796b61a50eac14"
     },
     {
+      "path": "local-gui/.python-version",
+      "sha256": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398"
+    },
+    {
+      "path": "local-gui/README.md",
+      "sha256": "094ccbdf58e05029f528942177b5f221266f14786c7a143438ee9f8b33b11653"
+    },
+    {
+      "path": "local-gui/pyproject.toml",
+      "sha256": "c995c48a2e7e48cd56081059b03d42f6c7364fc41920728e1b831c383bb2be2e"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/__init__.py",
+      "sha256": "6d227199f2b268fe6cc77416801c490e7394b1c511f5fa154cda42d5d2cd0caa"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/__main__.py",
+      "sha256": "42f13e06186e43be399223441189e3b8632917f90b4071266c14f154af239850"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/controller.py",
+      "sha256": "4e624ce98ee755f2df5abfa5b9bba375008067233b782299514fe249296522c0"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/page.py",
+      "sha256": "d0687007704c7828d3f9743a5ef2d5acec83f3f1847be7907cb8f5a94fa208f3"
+    },
+    {
+      "path": "local-gui/tests/test_controller.py",
+      "sha256": "446a802da9f08cce340c5bb96f68d0120f14bf6110bb5628ed5a47253c4437f1"
+    },
+    {
+      "path": "local-gui/tests/test_launch.py",
+      "sha256": "ba36d9155debf1e2ff474389935c6d7c4b6d3d832ef37ff778a8b8bd9342faaa"
+    },
+    {
+      "path": "local-gui/tests/test_page.py",
+      "sha256": "eadb040d0d6a41ef276e2445744f5e912a3ef9ff7ea2a8c9da630f2c0d192bfd"
+    },
+    {
+      "path": "local-gui/uv.lock",
+      "sha256": "19eec985b207492d14bef3c1acd84ea5fa54ff9748d5266d6c571c5927a0645c"
+    },
+    {
       "path": "media-shrink-tool/pyproject.toml",
       "sha256": "80b225f914d462390c91def0d48eedecc8dfcaf79491cdb9d3e174739d6e945a"
     },
@@ -253,7 +329,11 @@
     },
     {
       "path": "orchestrator/shrink_all.py",
-      "sha256": "77c29beb7a6de7ac2a17e672a723f59254be99dc0a236429677a5b8b704b5bf8"
+      "sha256": "50b1981759d60d704ef7c2cd694985f0cde2d5c9be14e587c50b5e7b426ff468"
+    },
+    {
+      "path": "orchestrator/test_gui_events.py",
+      "sha256": "acd1c0bbae57ce924bd971d63204e15ccb4c13be255778d1bad94b918b082a4d"
     },
     {
       "path": "orchestrator/test_single_pdf.py",
@@ -372,6 +452,10 @@
       "sha256": "134164800955181a115595afc51a1d05598da5c522400acda06c413a8dce0a6c"
     },
     {
+      "path": "run-karufile.cmd",
+      "sha256": "58f3c80bd8e2faf53db9e9ae3616d33eb592368c60dfba86959fb0556a2d79e8"
+    },
+    {
       "path": "video-shrink/pyproject.toml",
       "sha256": "b6dc5aa8a5872b56ede09d05df236f847a89b3c6beacafe28382ce418fae6bad"
     },
@@ -439,6 +523,5 @@
       "path": "video-shrink/uv.lock",
       "sha256": "a9c8a535c154a2c960934ac7b589dddf261bd8f37930c6c70a4bb511543f051a"
     }
-  ],
-  "runtime_revision": "61871c6c45edc22e280b57dc2c45ed76af3abdcc"
+  ]
 }

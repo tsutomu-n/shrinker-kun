@@ -1,3 +1,19 @@
+# 2026-10-11 通常GUIと検証済み結果通知
+
+基準HEADは`efd0863319af840c399dec0fb3d6f337d5e67ebf`。未コミットの通常GUI実装を含む作業ツリー。
+architecture JSONに通常CLI/統合GUI、local-gui、8090の1ジョブ、orchestratorからの工程/検証済み結果通知を反映。
+processorとWeb掲載用の責務・別入口を維持。HTML直接編集なし。
+
+- validate/deliver: exit0、showcase9/9、errors/warnings0。
+- visual-check: exit0、1440/1600/1920/2048pxのcontainment成功。
+- 最小/最大のlight/dark4画像を開いて確認。文字・カード・矢印に欠けや重なりなし。
+- correction_rounds: 0、visual_review: passed。自動receiptのpendingとは区別する。
+- JSON SHA-256: `da631d065f87f062ec2170e618d01c81196398bacecf23200f426649d951b972`。
+- HTML SHA-256: `0d34b0c8a5302d18ba6ea56ed64555ffac544ae65504389b80810370a533c7eb`、649683 bytes。
+- delivery/visual-check/worktree snapshotを同じ実ファイルへ照合。実データ受入とは区別する。
+
+以下は過去の履歴。記載SHA・基準HEADは当時の値。
+
 # 2026-10-08 Git統合・Windows運用反映時の構成図確認
 
 実装の根拠commitは`61871c6c45edc22e280b57dc2c45ed76af3abdcc`。

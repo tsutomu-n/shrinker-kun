@@ -5,6 +5,42 @@
 
 製品動作とこの文書が矛盾する場合は、コードとテストを正とします。
 
+## 通常軽量化のローカルGUI
+
+`local-gui`はPython 3.13以上の独立projectで、NiceGUI依存は通常CLI・各processorへ追加しない。
+`run-karufile.cmd`はprepared `.venv`を使用し、`127.0.0.1:8090`で起動する。
+起動前のbind検査はWindowsで`SO_EXCLUSIVEADDRUSE`を使用する。
+使用中（EADDRINUSE/10048）、予約・アクセス制限（EACCES/EPERM/10013）、その他の起動失敗を分けて案内する。
+事前検査後の`ui.run`のOSError/非ゼロSystemExitも捕捉し、必要に応じてportを再検査して非ゼロ終了する。
+controllerは起動失敗時を含むfinallyでcloseし、開始済み処理の終了待ちを維持する。
+ポートの自動切替・既存processの停止・権限の緩和はしない。
+HTTP Host/OriginとSocket.IO Originを`127.0.0.1`/`localhost`の同じportに制限する。
+ファイルツリーのstatic mount、アップロード、外部共有は提供しない。
+
+`karufile_gui.controller.Request`はstandard/compact、画像形式/EXIF、明示選択Excel、
+compact音声除去/safe、PDF比較を既存CLI引数に変換する。
+Excel名のglob文字はescapeし、選択した名前を隣のファイルに拡大しない。
+PDF1冊とフォルダーの保存規則、profile許可、recipe、report/schemaは既存どおり。
+字体置換等のPDF追加許可は初版GUIで暗黙に付与しない。
+
+`orchestrator.shrink_all.plan_run(args)`はCLIと一覧確認の共有事前検査で、完成物/report/stateを書かない。
+`main(argv, *, on_event=None, prepared=False)`は既存の終了codeを維持する。
+`on_event`にはcopyした`stage`・`planned`・`result`通知を渡す。結果はreport/manifestと現在の原本・出力・
+要求設定・SHAの照合および最終source baseline確認の後に限る。欠落や不整合は`None`の件数を持つ
+未確認componentとして通知する。observer例外や通知の書換えで検証結果を変更しない。
+これは同一process内の表示用境界で、stdout解析やGUI独自のレポート集計に置き換えない。
+
+GUIは`prepared=True`で子CLIを`uv run --no-sync --offline`起動し、Python依存の同期を行わない。
+qpdfの既存自動取得はこのuv設定と別である。FFmpeg/ffprobeは手動準備を維持する。
+Controllerは同時1ジョブ、tabと独立したfuture、今回request/job ID/resultを保持し、
+開始時に前回結果を消去する。タブ切断はfutureを取り消さず、サーバーの通常終了では開始済みfutureを待つ。
+強制終了や電源断への継続保証、process再起動後の結果復元、安全な途中取消しは提供しない。
+
+結果は成功/原本保持/失敗/未確認/検査済みを区別し、`COPIED_ENCODE_FAILED`も失敗に数える。
+容量不明や未確認componentがあれば全体容量は未確認。完成物なしのdry-runでは保存先を開けない。
+完成フォルダーを開く直前に今回のoutput root identity/linkと検証済み出力のsize/SHA/hardlinkを再検査する。
+既存の通常出力ツリーは保持するため、保存先には今回対象外の前回ファイルが残る場合がある。
+
 ## web-public掲載用マスター
 
 画像パッケージだけの`python -m media_shrink web-public`と`gui`。root presetは増やさない。
@@ -1085,7 +1121,7 @@ KaruFileの対象外:
 - 重複削除
 - 知覚ハッシュ
 - 元ファイル削除
-- PDF・Excel・動画のGUI（画像の掲載用マスターにはローカルGUIあり）
+- 通常GUIからのPDF字体置換・二値化などの追加許可、任意混在ファイルの個別選択、途中取消し・予約
 
 確認済みの未解決事項:
 

@@ -2,7 +2,8 @@
 
 KaruFileは、フォルダー内のPDFと画像、明示選択したExcel、およびcompact presetで対応する動画を、
 入力原本を変更・削除せず別フォルダーへ一括で軽量化するWindows向けツールです。
-通常処理はCLIで実行し、ホームページ入稿用の写真・図版には画像専用CLIと日本語GUIも使えます。
+通常処理は日本語のローカルGUIまたはCLIで実行できます。
+ホームページ入稿用の写真・図版には専用のCLIと日本語GUIを使います。
 
 文字PDFと画像だけのスキャンPDFを既定で軽量化します。スキャンは300 DPI・グレー・JPEG品質92に変換し、色は失われます。
 文字・画像が混在するPDFや罫線表などは既存の明示指定を使います。原本は残します。
@@ -13,6 +14,10 @@ KaruFileは、フォルダー内のPDFと画像、明示選択したExcel、お�
 
 用途を先に知りたい方は、[事務の仕事の例で読む図入りガイド](docs/KARUFILE_GUIDE.html)から始められます。
 字体統一を使う場面や、できあがりの確認事項も説明しています。
+
+準備済みのPCでは、[run-karufile.cmd](run-karufile.cmd)をダブルクリックすると通常軽量化の画面が開きます。
+「用途 → 入力と保存先 → 内容の確認 → 実行 → 今回の結果」の順で操作できます。
+初回の環境準備、Excelの選択、検査と結果の意味は[GUIの操作手順](MANUAL.md#画面で通常の軽量化を使う)を参照してください。
 
 初回準備、安全上の注意、実行手順、出力場所、変換条件、終了コードは
 [KaruFile 利用者マニュアル](MANUAL.md)を参照してください。このREADMEは入口です。
@@ -110,6 +115,7 @@ uv run --script karufile.py --preset compact -i "D:\作業\資料" -o "D:\作業
 | パス | 役割 |
 |---|---|
 | `karufile.py` | 通常使うCLI入口 |
+| `local-gui/` / `run-karufile.cmd` | 通常軽量化の日本語ローカルGUIとprepared起動 |
 | `orchestrator/` | PDF・画像・指定Excel・compact動画の処理コンポーネントを順に呼び、結果を集計 |
 | `pdf-shrink/` | PDF処理の正本。PyMuPDF、qpdf、SQLiteを使用 |
 | `media-shrink-tool/` | 通常画像のJPEG・PNG・WebP変換と、Web掲載用JPEG/PNGマスターの専用CLI・GUI |

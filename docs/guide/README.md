@@ -56,6 +56,12 @@ PNGは図1が2080×1136、図2が2400×1280で、ガイドにはdata URLとし�
 
 ## 実装との照合元
 
+2026-10-11はHEAD `efd0863`と未コミットの通常GUI・通知境界、MANUALを照合。
+日本語画面の起動と操作をtemplateへ追記し、build/check/render-printを再実行した。
+5画面幅・offline・リンク検査とA4全8ページの境界検査に成功。PC/狭幅、全8ページを目視した。
+現行の証拠はbuild/verify/pages JSONと[REVIEW.md](REVIEW.md)の10月11日記録。
+以下の10月5日以前の件数・画像は当時の履歴であり、旧contact sheetを今回の証拠にしない。
+
 2026-10-05は基準commit `f71cf51` の画像config/CLI、PDF policy/workerとMANUALを照合。
 templateへJPEG/PNG/WebP・EXIF設定を反映し、画像化する写真PDFとmetadata除去の範囲もそろえた。
 2図は同じSHAの検証済み図を再利用し、build/check/render-printでガイドと証拠を更新した。
@@ -111,5 +117,5 @@ PC/狭幅の変更段落とA4全7ページを目視した結果は[REVIEW.md](RE
 - [字体統一のPC表示](validation/guide.1440.font.png)・[狭い画面](validation/guide.390.font.png)
 - [動画のPC表示](validation/guide.1440.video.png)・[狭い画面](validation/guide.390.video.png)
 - [ExcelのPC表示](validation/guide.1440.excel.png)・[狭い画面](validation/guide.390.excel.png)
-- [A4の印刷結果・7ページ](validation/guide.a4.pdf)・[本文座標とPDFのSHA-256](validation/guide.a4.pages.json)
+- [A4の印刷結果・8ページ](validation/guide.a4.pdf)・[本文座標とPDFのSHA-256](validation/guide.a4.pages.json)
 - [目視確認と受入結果](REVIEW.md)

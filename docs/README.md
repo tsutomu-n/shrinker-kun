@@ -22,6 +22,7 @@ ExecPlanは当時の判断と検証を残す履歴であり、現行仕様の正
 |---|---|---|
 | [統合ローカルGUIの調査](research/2026-10-10-unified-local-gui.md) | 実装前の参考例比較・一次資料・制約・次の検証条件。現行機能の正本ではない | 設計判断、調査根拠、実装状況の更新 |
 | [利用者マニュアル](../MANUAL.md) | 利用者向けの基本手順、安全条件、結果確認 | CLI、保存先、終了コード、対応形式の変更 |
+| [通常軽量化GUI](../local-gui/README.md) | 日本語画面・prepared起動・ジョブと通知の実装入口 | GUI操作・起動・結果連携の変更 |
 | [KaruFileで何ができるの？](KARUFILE_GUIDE.html) | 事務の仕事の例と図で、用途・原本の扱い・字体統一の使いどころ・結果確認を説明する入門ガイド | 利用者に見える処理対象・既定動作・明示指定機能・注意事項の変更 |
 | [ルートREADME](../README.md) | リポジトリの入口と最短手順 | 正本や主要入口の変更 |
 | [技術リファレンス](REFERENCE.md) | 数値、status、保存先、再利用条件、個別CLI | 製品契約または固定値の変更 |
@@ -42,8 +43,8 @@ ExecPlanは当時の判断と検証を残す履歴であり、現行仕様の正
 
 Archify生成HTMLは直接編集しません。Architecture JSONを更新し、Archifyのvalidate、deliver、
 visual-checkを実行してから、light/darkの画像を確認します。
-現行の図は2026-10-08に再生成し、通常経路と画像専用web-public/GUIの独立経路、画像のSHA/stat共有を示しています。
-図の実装根拠は`61871c6c45edc22e280b57dc2c45ed76af3abdcc`で、共通化・局所修正は収録済みです。
+現行の図は2026-10-11に再生成し、通常CLI/統合GUIと画像専用web-public/GUIの独立経路、画像のSHA/stat共有を示しています。
+通常GUIの生成証拠は`efd0863`をbaseとするworktreeから取得しました。取得時点のソースSHAと、後続のGit・稼働確認は[通常GUIの検証記録](validation/2026-10-11-local-gui/README.md)で区別します。
 未公開コードへの架空のGitHubソースリンクを作らず、根拠はローカル実ファイルのSHAで記録します。
 照合時のローカルパス・SHA-256は[作業ツリーの根拠](architecture/karufile-runtime.compact.worktree.json)に記録しています。
 この記録は取得時点のsnapshotで、後のソース編集に合わせて再取得が必要です。
@@ -53,6 +54,7 @@ visual-check receiptで照合します。reviewの過去の日付は当時の生
 
 画像専用のWeb掲載用CLI/GUIとsource identity共通化の最新自動検証・未提供Pilot・下流引継ぎは
 [2026-10-08の検証記録](validation/2026-10-08-web-public-pilot/README.md)を参照してください。
+通常軽量化GUIの自動/実ブラウザー検証と未提供の実データ受入は[2026-10-11の検証記録](validation/2026-10-11-local-gui/README.md)に記録しています。
 過去のWindows画面確認は[2026-10-07の検証記録](validation/2026-10-07-web-public/README.md)に保持しています。
 その後のcommit/push/merge・現在のWindows PCへの運用反映は
 [2026-10-08の統合記録](validation/2026-10-08-web-public-integration/README.md)を参照してください。

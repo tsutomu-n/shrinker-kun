@@ -1,0 +1,109 @@
+{
+  "captured_utc": "2026-10-11T06:22:53.664191+00:00",
+  "basis": "Prepared Windows local GUI, synthetic fixtures, uncommitted worktree",
+  "http_socket_checks": {
+    "host_valid": 200,
+    "host_invalid": 403,
+    "origin_invalid": 403,
+    "socket_local_origin": "accepted",
+    "socket_external_origin": 403
+  },
+  "browser_observed": {
+    "viewports": [
+      {
+        "width": 1440,
+        "scroll_width": 1440
+      },
+      {
+        "width": 390,
+        "scroll_width": 390
+      }
+    ],
+    "pageerrors": 0,
+    "reload_after_start": true,
+    "same_result_in_second_tab": true,
+    "partial_failure": {
+      "success": 2,
+      "error": 1,
+      "capacity": "unknown"
+    },
+    "pdf_single_file": {
+      "count": 1,
+      "protected": 1,
+      "source_sha256": "a9ed78bb3db5e717918b20f9cd5126ad1f4204d0dfa7095d5858330d4ce6c8df",
+      "output_sha256": "a9ed78bb3db5e717918b20f9cd5126ad1f4204d0dfa7095d5858330d4ce6c8df",
+      "adjacent_pdf_ignored": true
+    },
+    "synthetic_video_runs": [
+      {
+        "remove_audio": false,
+        "status": "ADOPTED",
+        "source_size": 1912717,
+        "output_size": 717094,
+        "saved_percent": 62.509143,
+        "source_sha256": "0f37227c042aaa2b62547fc358dcbd96056dfe9c89bb4087ecd2ee74424c0b0c",
+        "output_sha256": "0f1bac3b418b003172d533cd4dae88354a3782ac8de05e888c88c32216c83690",
+        "output_stream_types": [
+          "video",
+          "audio"
+        ],
+        "report_sha256": "b37e0cff19e23844eae9c67bee301f72b6f69f16e696c8ae502eec79d56e8f8e",
+        "vmaf_mean": 95.014666
+      },
+      {
+        "remove_audio": true,
+        "status": "ADOPTED",
+        "source_size": 1912717,
+        "output_size": 690799,
+        "saved_percent": 63.883889,
+        "source_sha256": "0f37227c042aaa2b62547fc358dcbd96056dfe9c89bb4087ecd2ee74424c0b0c",
+        "output_sha256": "2265bb374af4df3252840c096073e2e813516689e1fe72b75ca0fd2e33341c16",
+        "output_stream_types": [
+          "video"
+        ],
+        "report_sha256": "55bafa6ff68c1af1880763c8ef0fc29cbb1e70e3a85e97123056d1ebe3eaa35c",
+        "vmaf_mean": 95.014666
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/validation/2026-10-11-local-gui/gui-desktop.png",
+      "sha256": "da12c1fefc13f67a6ef287673a27f6aa491067ac359538755c2909795cfc9fc2"
+    },
+    {
+      "path": "docs/validation/2026-10-11-local-gui/gui-mobile.png",
+      "sha256": "1a4833c1edbb9f235d351afcbb624dcd02fd807583edda44d28d4a22e154e28a"
+    }
+  ],
+  "runtime_sources": [
+    {
+      "path": "orchestrator/shrink_all.py",
+      "sha256": "50b1981759d60d704ef7c2cd694985f0cde2d5c9be14e587c50b5e7b426ff468"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/controller.py",
+      "sha256": "4e624ce98ee755f2df5abfa5b9bba375008067233b782299514fe249296522c0"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/page.py",
+      "sha256": "d0687007704c7828d3f9743a5ef2d5acec83f3f1847be7907cb8f5a94fa208f3"
+    },
+    {
+      "path": "local-gui/src/karufile_gui/__main__.py",
+      "sha256": "044222ff1c2444405651c0b1b9c0a0164828b90cd16b6eebb7d40a7299fe4e5f"
+    },
+    {
+      "path": "run-karufile.cmd",
+      "sha256": "58f3c80bd8e2faf53db9e9ae3616d33eb592368c60dfba86959fb0556a2d79e8"
+    }
+  ],
+  "not_verified": [
+    "real photos",
+    "NAS",
+    "real PDF/Excel viewing and printing",
+    "real video/audio",
+    "native NAS dialogs",
+    "Explorer viewing"
+  ]
+}

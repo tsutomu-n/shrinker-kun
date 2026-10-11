@@ -15,6 +15,12 @@ rootはstandard/compactに対するautomatic_scan_raster、raster_scanまたは�
 
 ## 責務
 
+通常GUIは別projectの`local-gui`が所有する。`plan_run(args)`は書込みなしの共有事前検査で、
+`main(argv, *, on_event=None, prepared=False)`は任意の工程/結果observerを追加する。
+observerへ渡す結果は現行report/manifestの照合と最終source検証を経たcopyに限る。
+observer失敗で変換・検証・終了codeを変更しない。表示のために変換やreport検証をGUIへ複製しない。
+prepared起動時だけ子CLIのuv同期を止め、通常CLIの起動方法は維持する。
+
 リポジトリ直下の `karufile.py` から引数を受け取り、次を担当します。
 
 - 入力、出力、予定出力、状態DB、レポートの保存先を事前検査する。

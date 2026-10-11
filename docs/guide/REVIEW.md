@@ -1,3 +1,18 @@
+# 2026-10-11 通常GUIの起動・操作の追補
+
+guide.template.htmlへ日本語画面の入口・確認手順・dry-runと容量増加の案内を追記。
+build/check/render-printから再生成し、生成HTMLは直接編集していない。
+
+- 1440/1920/768/390/320px、目次7項目、マニュアル6リンク、720pxの200%相当確認に成功。
+- 単独offline、画像2点、外部request0、console例外0。HTML SHAはbuild/verifyで一致。
+- 現行PC/狭幅PNGとA4の全8ページを開いて確認。本文・図・表に欠け、重なり、ページ外への流出なし。
+- 操作案内のbox全体は8ページ目にまとまり、見出しや末尾だけの孤立なし。7ページ目の結果確認・比較説明も完結している。
+- A4全8ページの本文境界検査成功。実プリンターの検証ではない。
+- HTML SHA-256: `d00a7cedad9352b204db26ceb6e1c481fa50543acf5043ee79db23b94e3ab353`。
+- PDF SHA-256: `17ce8facd09ecbce05be9f43f32295eb925d847cece6bc52a79e8dc4417b8c99`。
+- visual_review: passed。自動receiptのpendingは目視結果とは分けて保持する。
+- 以下の旧件数・旧スクリーンショット・contact sheet・SHAは当時の履歴であり、今回の証拠ではない。
+
 # 2026-10-05 監査修正・画像出力形式とEXIFの確認
 
 templateにJPEG/PNG/WebP選択・EXIF除去を反映し、生成HTMLだけにあった追補を正本へ戻した。

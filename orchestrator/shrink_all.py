@@ -15,6 +15,9 @@
 """
 from __future__ import annotations
 
+import copy
+from functools import partial
+
 import argparse
 from collections import deque
 from contextlib import contextmanager
@@ -241,9 +244,12 @@ def run_command(
     name: str,
     project_dir: Path,
     args: list[str],
+    *, prepared: bool = False,
 ) -> tuple[int, list[str], float]:
     """processor出力をstreamし、有限時間・固定長tailで実行する。"""
     cmd = ["uv", "run", "--project", str(project_dir)]
+    if prepared:
+        cmd.extend(["--no-sync", "--offline"])
     cmd.extend(args)
 
     logging.info("[%s] Starting: %s", name, " ".join(cmd))
@@ -2908,7 +2914,55 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def plan_run(args: argparse.Namespace) -> dict[str, Any]:
+    """共有事前検査。入力一覧と保存先を返し、完成物・report・stateを書かない。"""
+    lexical_input = Path(os.path.abspath(Path(args.input).expanduser()))
+    if lexical_input.is_file() or lexical_input.is_symlink():
+        if any(_is_link_or_junction(part) for part in (lexical_input, *lexical_input.parents)):
+            raise ValueError("Input file path contains a symlink or junction")
+    input_dir = lexical_input.resolve()
+    if args.output:
+        output_dir = Path(args.output).resolve()
+    elif input_dir.is_file():
+        output_dir = (input_dir.parent / f"{input_dir.stem}_軽量化" / "files").resolve()
+    else:
+        output_dir = (input_dir.parent / f"{input_dir.name}_軽量化").resolve()
+    validate_directories(input_dir, output_dir)
+    pdf_files = collect_files(input_dir, PDF_EXTENSIONS)
+    for path in pdf_files:
+        _pdf_profile(_relative_input(path, input_dir), args.preset, args.pdf_photo_pattern,
+                     args.pdf_preserve_pattern, args.pdf_text_pattern, args.pdf_text_scan_pattern,
+                     args.pdf_text_scan_bilevel_pattern, args.pdf_font_replace_pattern)
+    image_files = collect_files(input_dir, IMAGE_EXTENSIONS)
+    excel_files = collect_excel_files(input_dir, args.excel_pattern)
+    video_files = (
+        collect_files(input_dir, VIDEO_EXTENSIONS)
+        if args.preset == "compact"
+        else []
+    )
+    validate_planned_destinations(
+        input_dir, output_dir, pdf_files, image_files, video_files, excel_files, args.image_format
+    )
+    validate_derived_write_paths(
+        input_dir, output_dir, pdf_files, image_files, video_files,
+        pdf_preview=args.pdf_preview,
+        excel_files=excel_files,
+    )
+    return dict(input_dir=input_dir, output_dir=output_dir, pdf_files=pdf_files,
+                image_files=image_files, excel_files=excel_files, video_files=video_files)
+
+
+def _notify(on_event, **event) -> None:
+    """通知は検証の後にcopyして渡す。表示側の障害でCLI結果を変えない。"""
+    if on_event is not None:
+        try:
+            on_event(copy.deepcopy(event))
+        except Exception as exc:
+            logging.warning("GUI notification failed: stage=%s type=%s",
+                            event.get("stage", event.get("kind")), type(exc).__name__)
+
+
+def main(argv: list[str] | None = None, *, on_event=None, prepared: bool = False) -> int:
     _configure_console_output()
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -2918,40 +2972,14 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--video-safe and --video-remove-audio require --preset compact")
 
     setup_logging(args.verbose)
+    execute = partial(run_command, prepared=True) if prepared else run_command
+    _notify(on_event, kind="stage", stage="preflight")
 
     try:
-        lexical_input = Path(os.path.abspath(Path(args.input).expanduser()))
-        if lexical_input.is_file() or lexical_input.is_symlink():
-            if any(_is_link_or_junction(part) for part in (lexical_input, *lexical_input.parents)):
-                raise ValueError("Input file path contains a symlink or junction")
-        input_dir = lexical_input.resolve()
-        if args.output:
-            output_dir = Path(args.output).resolve()
-        elif input_dir.is_file():
-            output_dir = (input_dir.parent / f"{input_dir.stem}_軽量化" / "files").resolve()
-        else:
-            output_dir = (input_dir.parent / f"{input_dir.name}_軽量化").resolve()
-        validate_directories(input_dir, output_dir)
-        pdf_files = collect_files(input_dir, PDF_EXTENSIONS)
-        for path in pdf_files:
-            _pdf_profile(_relative_input(path, input_dir), args.preset, args.pdf_photo_pattern,
-                         args.pdf_preserve_pattern, args.pdf_text_pattern, args.pdf_text_scan_pattern,
-                         args.pdf_text_scan_bilevel_pattern, args.pdf_font_replace_pattern)
-        image_files = collect_files(input_dir, IMAGE_EXTENSIONS)
-        excel_files = collect_excel_files(input_dir, args.excel_pattern)
-        video_files = (
-            collect_files(input_dir, VIDEO_EXTENSIONS)
-            if args.preset == "compact"
-            else []
-        )
-        validate_planned_destinations(
-            input_dir, output_dir, pdf_files, image_files, video_files, excel_files, args.image_format
-        )
-        validate_derived_write_paths(
-            input_dir, output_dir, pdf_files, image_files, video_files,
-            pdf_preview=args.pdf_preview,
-            excel_files=excel_files,
-        )
+        plan = plan_run(args)
+        input_dir, output_dir = plan["input_dir"], plan["output_dir"]
+        pdf_files, image_files = plan["pdf_files"], plan["image_files"]
+        excel_files, video_files = plan["excel_files"], plan["video_files"]
         source_baseline = _capture_source_baseline(
             [*pdf_files, *image_files, *video_files, *excel_files]
         )
@@ -2959,6 +2987,8 @@ def main(argv: list[str] | None = None) -> int:
         logging.error("%s", exc)
         return 1
 
+    _notify(on_event, kind="planned", input_dir=str(input_dir), output_dir=str(output_dir),
+            counts={name: len(plan[name + "_files"]) for name in ("pdf", "image", "excel", "video")})
     if not args.dry_run:
         try:
             output_dir.mkdir(parents=True, exist_ok=True)
@@ -3022,6 +3052,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     excel_report_before = _file_signature(excel_report_path) if excel_files else None
 
+    _notify(on_event, kind="stage", stage="pdf")
     # 1. PDF 軽量化
     pdf_exit = 0
     pdf_result = _empty_result()
@@ -3053,7 +3084,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.verbose:
             pdf_args.append("-v")
 
-        pdf_exit, _pdf_lines, _pdf_elapsed = run_command("pdf-shrink", PDF_SHRINK_DIR, pdf_args)
+        pdf_exit, _pdf_lines, _pdf_elapsed = execute("pdf-shrink", PDF_SHRINK_DIR, pdf_args)
 
         if _was_updated(pdf_report_path, pdf_report_before):
             parsed_pdf = parse_pdf_report(pdf_report_path)
@@ -3111,6 +3142,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 2. 画像リサイズ
     image_exit = 0
+    _notify(on_event, kind="stage", stage="image")
     image_report_updated = False
     image_result = _empty_result()
     if not input_dir.is_file():
@@ -3129,7 +3161,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.verbose:
             image_args.append("-v")
 
-        image_exit, _image_lines, _image_elapsed = run_command(
+        image_exit, _image_lines, _image_elapsed = execute(
             "media-shrink", MEDIA_SHRINK_DIR, image_args
         )
         image_report_updated = _was_updated(image_error_report, image_report_before)
@@ -3167,6 +3199,7 @@ def main(argv: list[str] | None = None) -> int:
             logging.error("Image manifest was not updated by this run: %s", image_manifest_path)
             image_exit = image_exit or 1
 
+    _notify(on_event, kind="stage", stage="excel")
     # 3. 明示選択したxlsxのみ。CSVとZIP partを独立に検証して集計する。
     excel_exit = 0
     excel_result = _empty_result()
@@ -3180,7 +3213,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
         if args.dry_run:
             excel_args.append("--dry-run")
-        excel_exit, _excel_lines, _excel_elapsed = run_command(
+        excel_exit, _excel_lines, _excel_elapsed = execute(
             "excel-shrink", EXCEL_SHRINK_DIR, excel_args
         )
         excel_report_updated = _was_updated(excel_report_path, excel_report_before)
@@ -3199,6 +3232,7 @@ def main(argv: list[str] | None = None) -> int:
             excel_result = _unavailable_result()
             excel_exit = excel_exit or 1
 
+    _notify(on_event, kind="stage", stage="video")
     # 4. compact動画軽量化。standardでは既存v1互換のため動画を探索・起動しない。
     video_exit = 0
     video_result = _empty_result()
@@ -3224,7 +3258,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.verbose:
             video_args.append("-v")
 
-        video_exit, _video_lines, _video_elapsed = run_command(
+        video_exit, _video_lines, _video_elapsed = execute(
             "video-shrink", VIDEO_SHRINK_DIR, video_args
         )
         video_report_updated = _was_updated(video_report_path, video_report_before)
@@ -3255,6 +3289,7 @@ def main(argv: list[str] | None = None) -> int:
             video_result = _unavailable_result()
             video_exit = video_exit or 1
 
+    _notify(on_event, kind="stage", stage="verification")
     # 5. 結果集計。stdoutではなく検証済みreport/manifestのexact totalsを使う。
     source_integrity_ok = _source_baseline_matches(source_baseline)
     source_exit = 0
@@ -3342,13 +3377,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print("\n[DRY-RUN] PDF・画像・Excel・動画出力は作成しません。状態とレポートは更新される場合があります。")
 
-    return 0 if (
+    exit_code = 0 if (
         pdf_exit == 0
         and image_exit == 0
         and excel_exit == 0
         and video_exit == 0
         and source_exit == 0
     ) else 1
+    _notify(on_event, kind="result", exit_code=exit_code, dry_run=args.dry_run,
+            input_dir=str(input_dir), output_dir=str(output_dir),
+            source_integrity_ok=source_integrity_ok,
+            components={"pdf": pdf_result, "image": image_result,
+                        "excel": excel_result, "video": video_result},
+            pdf_preview_index=pdf_preview_index if source_integrity_ok else None,
+            elapsed=elapsed)
+    return exit_code
 
 
 if __name__ == "__main__":

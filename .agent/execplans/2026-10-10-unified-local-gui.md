@@ -1,6 +1,6 @@
 # KaruFile 統合ローカルWeb GUI
 
-この文書はliving documentである。2026-10-10時点は調査フェーズ。
+この文書はliving documentである。2026-10-11に通常軽量化GUIの実装開始が明示承認された。
 利用者の依頼は「それを実装しよう。0から考えるのではなく成功事例から真似して。まずは調査」。
 実装中はProgress、Discoveries、Decision Log、Validation、Outcomesを更新する。
 
@@ -9,7 +9,7 @@
 Windows PCの担当者が、ローカルの日本語画面で用途・入力・保存先を選び、
 PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既存の安全契約に沿って実行し、
 処理状態、成功・保護・失敗、完成物を確認できるようにする。
-現在の工程は、参考製品と既存実装を調べ、根拠を備えた設計候補を示すことである。
+現在の工程は、調査済みのNiceGUI構成で通常軽量化の初版を実装し、実操作と回帰を検証することである。
 
 ## Acceptance Criteria
 
@@ -26,15 +26,22 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 - CP-001の既存実装調査、一次資料/公式画像の確認、参考例比較、資料と出典台帳の作成。
 - 以降のCPは実装へ向けた工程案。具体的な設計と実装範囲はCP-002で確定する。
+- 2026-10-11の実装承認後はCP-002の初版設計に従い、通常軽量化GUI・結果通知・起動・検証・文書を実装する。
 - 同じPCのloopbackで動く統合画面、既存NiceGUIの利用検討。
 
 ### Out of Scope
 
-- 調査フェーズでの本体code変更、dependency追加、commit/push/PR、公開/本番deploy。
+- 調査フェーズでの本体code変更、dependency追加。実装承認後のGUI用依存追加は範囲内。
+- commit/push/PR、公開/本番deploy。
 - 共有・公開サーバー、認証と利用者分離、外部への原本送信、NAS権限変更。
 - 新しい処理形式、OCR、原本削除、既存の圧縮recipe変更。
 
 ## Current State / Facts
+
+2026-10-11: HEAD `efd0863319af840c399dec0fb3d6f337d5e67ebf`、mainの未コミット実装。
+開始時の既存差分はAGENTS.mdのみ。これを編集せず保持した。
+通常GUI・検証済みresult/event境界は実装済み。現在の検証は下記2026-10-11の記録を参照。
+次の箇条書きは2026-10-10調査開始時点の履歴。
 
 - 根拠HEAD: `15fa6597eb63c1e41dfd285abc126bdc682e596a`、branch `main`。
 - 開始worktree: `.gitignore`の既存変更、`KaruFile_Codex_Pilot_20261008.zip`の既存削除。双方を保持する。
@@ -81,7 +88,7 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 ### CP-002: 画面と実行境界の設計
 
-- Status: 未着手。
+- Status: 完了（2026-10-11、下記初版設計）。
 - Objective: 画面、request/result/event、起動・終了・準備をreview可能な設計にする。
 - Dependencies: CP-001。
 - Files or components: 設計資料、この計画。実装配置はこの工程で確定。
@@ -93,7 +100,7 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 ### CP-003: 検証済み結果と状態の連携
 
-- Status: 未着手。
+- Status: 完了（2026-10-11、CLI回帰475件とGUI回帰21件）。
 - Objective: 現行の検証を維持してGUIへ実行状態・結果を渡す。
 - Dependencies: CP-002。
 - Files or components: orchestrator、設計で確定したGUI実行controller、影響テスト。
@@ -105,7 +112,7 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 ### CP-004: ローカル日本語GUIと起動
 
-- Status: 未着手。
+- Status: 完了（2026-10-11、prepared Windows起動・ブラウザー実操作）。Web掲載用は別launcherの案内。
 - Objective: 用途・入力・設定・処理状態・結果をブラウザーで操作できるようにする。
 - Dependencies: CP-003。
 - Files or components: 専用GUI、launcher/環境、既存web-public入口との接続、影響テスト。
@@ -117,7 +124,7 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 
 ### CP-005: 全体検証と文書・実環境受入
 
-- Status: 未着手。
+- Status: ローカル実装・文書・全体検証完了（2026-10-11）。未提供の実データ受入は未実施。
 - Objective: 実装結果と現行文書・構成図を一致させ、検証限界を明記する。
 - Dependencies: CP-004。
 - Files or components: MANUAL、REFERENCE、README、AGENTS、component docs、guide、architecture、validation。
@@ -130,18 +137,53 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 ## Progress
 
 - [x] CP-001 調査と記録の検証
-- [ ] CP-002 設計
-- [ ] CP-003 結果/状態連携
-- [ ] CP-004 GUI/起動
-- [ ] CP-005 全体検証/文書/受入
+- [x] CP-002 設計
+- [x] CP-003 結果/状態連携
+- [x] CP-004 GUI/起動
+- [x] CP-005 全体検証/文書（実写真/NAS/実資料の受入は未提供・未実施）
 
 ## Discoveries / Decision Log
+
+- 2026-10-11: 現在HEADはefd0863319af840c399dec0fb3d6f337d5e67ebf、main。既存AGENTS.mdの変更を保持する。ユーザーは通常軽量化GUIの提案に「はい、実装開始」と回答。追加の設計承認を求めずローカル実装・検証を進める。commit/push/公開は範囲外。
+
+## 2026-10-11 初版設計と受入条件
+
+- `local-gui/`を独立Python 3.13/NiceGUI projectとし、rootの`run-karufile.cmd`からprepared環境で起動する。通常CLIと画像CLIへGUI依存を追加しない。
+- loopbackは127.0.0.1:8090。画像専用GUIの8080を維持。HTTP Host/OriginとSocket.IO Originをローカルに限定し、ファイルを静的公開しない。
+- 画面は用途（standard/compact）、入力フォルダー/PDF1冊、保存先、詳細設定、確認、実行状態、今回結果の順。画像形式/EXIF、明示選択Excel、compact音声除去/safe、PDF比較に対応。PDF字体置換/二値化等の追加許可は初版ではCLIに残す。
+- orchestratorの事前検査を共用する。任意stdoutを解析せず、既存report/manifestの照合と最終source検証後にcopyした有限のevent/resultを渡す。observer失敗はCLIの変換・終了codeを変えない。
+- GUIの実行は同時1件。tabと独立したcontrollerに今回request/job/resultを保持し、再接続で表示する。新実行開始時に前回結果を消す。サーバー終了は完了を待つ。安全な途中取消しは提供しない。
+- GUIから子を起動するときはuvのno-sync/offlineでprepared環境を使う。不足環境/外部ツールは事前確認して日本語で示す。PDF既存qpdf自動取得の契約は維持して説明する。
+- 実行前の一覧確認は完成物/report/stateを書かない。通常dry-runは既存のreport/state更新を明記する。dry-runの結果から完成フォルダーを開く操作を許可しない。
+- 結果は成功・保護・失敗・未確認を区別する。復旧コピーを成功扱いしない。容量は根拠が揃った場合だけ示す。出力を開く直前に今回requestとpath/link/identityを再検査する。
+- Web掲載用は既存画像専用launcherを案内し、通常recipeへ混ぜない。同時実行の別server間排他は初版の対象外とし、同じ入出力で同時利用しないよう案内する。
+- CP-003受入: CLIとGUI通知の結果一致、report欠落/古いreport/source変更/observer例外を回帰試験で確認。
+- CP-004受入: 日本語pathで一覧確認→dry-run→通常変換→結果、複数tab/二重開始/再接続/再実行失敗、Host/Origin拒否、port競合を試験。
+- CP-005受入: 全suite（画像gui extra含む）、compile/help、文書/guide/architecture更新と実ブラウザー確認。実写真/NAS/表示印刷/実動画は未提供なら未実施と記録する。
 
 - 2026-10-10: 3参考例の操作を組み合わせ、現行NiceGUIと処理経路を活かす案を推奨。
 - 2026-10-10: rootのmainはexit codeを返し、統合GUI向けの公開result/event境界がない。既存の照合を再利用する設計が必要。
 - 2026-10-10: ブラウザー接続先は0件。公式画像の目視を実操作の証拠として扱わない。
 
 ## Validation Evidence / Outcomes / Remaining Issues
+
+2026-10-11の追加依頼: ポート競合のエラー処理強化後、commit/pushとこのPCの通常GUIへの運用反映を明示承認。
+開始時に8090のlistenerなしを確認。既存AGENTS.mdの差分を保持し、通常GUI変更だけを収録する。
+使用中とアクセス制限の識別、bind競合のrace、起動失敗時のcontroller解放を追加検証する。
+反映はprepared launcherから127.0.0.1:8090へ起動し、HTTP/Socket Originと現在コードを確認する。
+Git統合・再起動の実績は同日の検証記録へ追記する。
+
+2026-10-11の実装と検証は[通常GUI検証記録](../../docs/validation/2026-10-11-local-gui/README.md)を正とする。
+
+- 全体: 1482 passed / 4 skipped / PDF既存warning 1。各processor・orchestrator・GUIのcompile、CLI help、lock確認成功。
+- 実ブラウザー: 合成画像の一覧→dry-run→変換→再利用→部分失敗、開始直後のreload、別tabの同じ結果、単一PDFの保護コピー、合成動画のcompact変換と音声除去を確認。日本語pathを使用。
+- UIの独立レビューでExcel選択の入力切替競合と動画の保護コピー再利用表示を修正。再レビューで重大指摘なし。
+- guideはtemplateから再生成し、5幅・offline・リンク・A4全8ページを検査・目視。構成図はshowcase9/9と4明暗画像の確認、現在のSHA・worktree証拠を保存。
+- 原本不変・request/report/hash検証・通常CLIの既定・別画像GUIを維持。出力を開く前にも今回の出力identity/SHAを照合する。
+- 実写真、NAS/切断、実PDF/Excel表示・印刷、実動画/音声は未提供。安全な途中取消し、サーバー再起動後のjob復元、別GUIサーバーとの排他は初版範囲外。
+- AGENTS.mdの既存変更を保持。commit/push/PR/公開なし。外部書込み・原本外部送信なし。
+
+以下は2026-10-10調査フェーズの履歴。
 
 2026-10-10に次を確認した。
 
@@ -154,5 +196,5 @@ PDF/通常画像/明示選択Excel/compact動画とWeb掲載用画像を、既�
 - `git diff --check`: exit 0。
 - 変更範囲: 調査資料/出典台帳/計画/索引のみ追加・変更。既存.gitignore差分とZIP削除を保持。index変更なし。
 
-CP-001は完了。推奨構成と次の試験条件を記録し、CP-002以降は未着手。
-本体実装、ブラウザーの実操作、統合GUIの利用者テスト、実写真/NASと実資料受入は未実施。
+2026-10-10時点ではCP-001のみ完了、CP-002以降は未着手だった。
+この時点の未実施項目を、2026-10-11の現在の実装・検証結果として扱わない。

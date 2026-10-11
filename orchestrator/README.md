@@ -8,6 +8,10 @@
 通常の利用手順は [KaruFile 利用者マニュアル](../MANUAL.md)を参照し、リポジトリ直下の
 `karufile.py` を使ってください。この文書は統合処理の契約と開発用情報を扱います。
 
+通常軽量化のGUIは独立した[local-gui](../local-gui/README.md)から同じorchestratorを呼びます。
+`plan_run`で事前検査を共用し、`main`の任意observerへ工程と照合済み結果をcopyして通知します。
+GUI用の`prepared=True`は子の`uv run --no-sync --offline`を選びます。既定CLIの環境同期は従来どおりです。
+
 ## 単一PDFと既定のスキャン圧縮
 
 PDFファイルを`--input`へ直接指定できます。ファイル入力ではその1冊だけを読み、相対パターンはファイル名に照合します。

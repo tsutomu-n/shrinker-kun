@@ -24,9 +24,9 @@
     {
       "id": "root_cli",
       "type": "frontend",
-      "label": "karufile.py",
-      "sublabel": "standard / compact",
-      "tag": "PDF単体 または 入力フォルダー",
+      "label": "通常CLI / 統合GUI",
+      "sublabel": "karufile.py / local-gui",
+      "tag": "standard / compact・担当者PC",
       "pos": [
         20,
         80
@@ -210,9 +210,9 @@
       "dot": "amber",
       "title": "実装と記録の範囲",
       "items": [
-        "CLIとGUIは同じ公開用バッチを使用",
-        "JSON manifestは社内用、CMSへ入稿しない",
-        "2026-10-08：実装commit 61871c6"
+        "統合GUIは127.0.0.1:8090で1ジョブを実行",
+        "工程と検証済み結果をorchestratorから通知",
+        "掲載用JSON manifestは社内用、CMSへ入稿しない"
       ]
     }
   ]

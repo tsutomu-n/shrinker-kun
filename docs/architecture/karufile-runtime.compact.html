@@ -4920,8 +4920,8 @@
         <path data-edge-from="public_core" data-edge-to="public_output" data-edge-label="検証後に確定" data-edge-key="5" data-edge-id="public_publish" data-composition-points="1105,582.5;1280,582.5" d="M 1105 582.5 L 1280 582.5" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Components -->
-        <g id="node-root_cli" data-node-id="root_cli" data-node-label="karufile.py" tabindex="0" role="button" aria-label="Focus karufile.py, standard / compact, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="standard / compact" data-node-tag="PDF単体 または 入力フォルダー" data-node-context="Architecture component">
-          <title>karufile.py · standard / compact · Architecture component · PDF単体 または 入力フォルダー</title>
+        <g id="node-root_cli" data-node-id="root_cli" data-node-label="通常CLI / 統合GUI" tabindex="0" role="button" aria-label="Focus 通常CLI / 統合GUI, karufile.py / local-gui, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="karufile.py / local-gui" data-node-tag="standard / compact・担当者PC" data-node-context="Architecture component">
+          <title>通常CLI / 統合GUI · karufile.py / local-gui · Architecture component · standard / compact・担当者PC</title>
           <rect x="20" y="80" width="245" height="85" rx="6" class="c-mask"/>
           <rect x="20" y="80" width="245" height="85" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(26 86) scale(0.6875)">
@@ -4930,9 +4930,9 @@
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-detail-anchor x="142.5" y="120.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">karufile.py</text>
-        <text data-detail="context" x="142.5" y="136.5" class="t-muted" font-size="9" text-anchor="middle">standard / compact</text>
-        <text data-detail="fine" x="142.5" y="157" class="t-frontend" font-size="7" text-anchor="middle">PDF単体 または 入力フォルダー</text>
+          <text data-detail-anchor x="142.5" y="120.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">通常CLI / 統合GUI</text>
+        <text data-detail="context" x="142.5" y="136.5" class="t-muted" font-size="9" text-anchor="middle">karufile.py / local-gui</text>
+        <text data-detail="fine" x="142.5" y="157" class="t-frontend" font-size="7" text-anchor="middle">standard / compact・担当者PC</text>
         </g>
 
         <g id="node-orchestrator" data-node-id="orchestrator" data-node-label="orchestrator" tabindex="0" role="button" aria-label="Focus orchestrator, 事前検査・順次実行・結果照合, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="事前検査・順次実行・結果照合" data-node-tag="shrink_all.py" data-node-context="Architecture component">
@@ -5280,9 +5280,9 @@
           <h3>実装と記録の範囲</h3>
         </div>
         <ul>
-          <li>&bull; CLIとGUIは同じ公開用バッチを使用</li>
-          <li>&bull; JSON manifestは社内用、CMSへ入稿しない</li>
-          <li>&bull; 2026-10-08：実装commit 61871c6</li>
+          <li>&bull; 統合GUIは127.0.0.1:8090で1ジョブを実行</li>
+          <li>&bull; 工程と検証済み結果をorchestratorから通知</li>
+          <li>&bull; 掲載用JSON manifestは社内用、CMSへ入稿しない</li>
         </ul>
       </div>
     </div>
